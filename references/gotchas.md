@@ -408,15 +408,15 @@ Reporting an unpopulated filter as a clean zero is the worst outcome available
 here, because it reads as a verified all-clear rather than as missing data.
 
 **The `Rel` column in inlink/outlink exports is populated for some
-relations and empty for others — check before filtering on it.** Two
-observations that do not yet reconcile. On a multi-domain crawl **[24]**,
-`Rel` came back `null` on every link row, country-switcher anchors included,
-though they verifiably carried `rel="alternate"` in the page source. On a
-crawl run by 25.1, Hyperlink rows carried anchor values that are not
-directives — `noopener`, `noopener noreferrer`, `ugc` — beside `nofollow`,
-while every link element in the head (`HTML Canonical`, `HTML Hreflang`)
-and every resource row showed `null`. Whether the release changed this, or
-`rel="alternate"` on an anchor is a case of its own, has not been tested.
+relations and empty for others — check before filtering on it.** On
+25.1, Hyperlink rows carry anchor values such as `noopener`, `noopener
+noreferrer`, `ugc` and `nofollow`, but `Rel` is `null` on anchors carrying
+`rel="alternate"` — country-switcher anchors verified in the page source
+came back `null` while `noopener` and `nofollow` anchors on the same page
+were filled (one-page list crawl, at last verification). It is also `null`
+on every link element in the head (`HTML Canonical`, `HTML Hreflang`) and
+every resource row. **[24]** gave `null` on every row, switcher anchors
+included.
 So never build a filter on `Rel` without first counting its values across
 a population known to carry the relation you want: a filter that returns
 nothing reads, in a link-counting task, as "the component emits no links".
